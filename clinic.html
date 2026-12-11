@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM клініки — TopDent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/shell.css">
+<style>
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:#EDEAF2;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.col-h{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 6px;font-weight:700;font-size:14.5px}
+.col-h span{font-weight:600;color:var(--muted);font-size:13px}
+.lc{background:#fff;border-radius:12px;padding:12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:7px;font-size:14px;max-width:none}
+.lc .t{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.lc b{font-size:14.5px}
+.lc p{color:var(--muted);font-size:13.5px;line-height:1.4}
+.lc .f{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.lc[draggable]{cursor:grab}
+.lc.drag{opacity:.35}
+.col.over{background:#E2DEEA;outline:2px dashed var(--plum-3);outline-offset:-4px}
+.lc .st,.lc .rs{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--soft);color:var(--ink);cursor:pointer;width:100%}
+.lc .f{flex-wrap:wrap;row-gap:8px}
+.lc .f span{flex:1 1 100%}
+.kb-hint{font-size:13.5px;color:var(--muted);margin:-2px 0 12px}
+.lc.new{animation:pop .5s}
+.lc.req{border-color:var(--amber);box-shadow:inset 3px 0 0 var(--amber)}
+.lc .hold{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600;color:var(--amber)}
+.lc .hold .i{width:14px;height:14px}
+.lc .cf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px}
+.lc .cf .btn{justify-content:center;padding-inline:6px;font-size:12.5px;white-space:nowrap;min-width:0}
+.ap .cfm{display:block;font-weight:700;color:var(--blue);margin-top:2px}
+@keyframes pop{0%{transform:scale(.96);box-shadow:0 0 0 3px var(--red)}100%{transform:none}}
+.src{font-size:11.5px;padding:2px 8px}
+.tgm{background:#E7EBF0;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.tgm .bub{max-width:100%}
+.tgm .hd{display:flex;gap:10px;align-items:center;font-size:14px}
+.tgm .hd .ava{width:34px;height:34px;font-size:12px;background:#229ED9}
+.sched{display:grid;grid-template-columns:56px repeat(6,minmax(150px,1fr));grid-template-rows:62px;grid-auto-rows:34px;gap:0;position:relative;min-width:960px}
+.sched .hh{position:sticky;top:0;background:#fff;z-index:2;padding:8px 10px;border-bottom:1px solid var(--line);grid-row:1;display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;line-height:1.2}
+.sched .hh .ava{width:30px;height:30px;font-size:11px}
+.sched .hh span{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sched .tm{font-size:12px;color:var(--muted);text-align:right;padding-right:8px;transform:translateY(-8px);font-variant-numeric:tabular-nums}
+.sched .ln{border-top:1px solid #F0EEF4;grid-column:2/-1}
+.ap{margin:2px 4px;border-radius:9px;padding:5px 8px;font-size:12.5px;line-height:1.3;overflow:hidden;border-left:3px solid;z-index:1;cursor:pointer}
+.ap b{display:block;font-size:13px}
+.ap.ok{background:var(--green-t);border-color:var(--green)}
+.ap.wait{background:var(--amber-t);border-color:var(--amber)}
+.ap.no{background:var(--red-t);border-color:var(--red)}
+.ap.new{background:var(--blue-t);border-color:var(--blue)}
+.ap.free{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#FAF8FC 6px,#FAF8FC 12px);border:1.5px dashed var(--red);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.ap.free button{font-size:12px;font-weight:700;color:var(--red);text-align:left}
+.ap.lunch{background:var(--soft);border-color:#cfcbd8;color:var(--muted)}
+.insight{display:flex;gap:12px;background:var(--amber-t);border-radius:14px;padding:14px 16px;font-size:14.5px;margin-top:14px}
+.insight .i{color:var(--amber);flex:none}
+.rec-btn{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.rec-btn .i{width:14px;height:14px}
+.ltabs{display:flex;gap:6px}
+.ed input{border:1.5px solid transparent;border-radius:8px;padding:6px 8px;width:100%;background:none}
+.ed input:hover{border-color:var(--line)}
+.ed input:focus{border-color:var(--plum-3);outline:none;background:#fff}
+.ed .num input{text-align:right;max-width:120px;font-variant-numeric:tabular-nums}
+.notif{position:fixed;right:20px;top:56px;z-index:50;width:340px;max-width:calc(100vw - 32px);background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(28,26,37,.25);padding:14px;display:flex;gap:12px;transform:translateX(120%);transition:.35s}
+.notif.show{transform:none}
+.notif .ava{background:#229ED9;width:38px;height:38px;font-size:12px}
+.notif b{font-size:14px;display:block}
+.notif p{font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body data-nochat="1">
+<div class="proto"><div class="wrap"><b>Прототип TopDent</b><a href="index.html">Сайт</a><a href="service.html">SEO-сторінка послуги</a><a href="cabinet.html">Кабінет пацієнта</a><a class="on" href="clinic.html" id="p-crm">CRM клініки</a><a href="clinic.html#dash" id="p-dash">Дашборд власника</a></div></div>
+<div class="app">
+  <aside class="side">
+    <div id="logo-slot"></div>
+    <div class="grp">Робота</div>
+    <a class="nv" href="#crm" data-i="inbox">Заявки <span class="cnt" id="cnt-new">5</span></a>
+    <a class="nv" href="#schedule" data-i="cal">Розклад</a>
+    <a class="nv" href="#wait" data-i="users">Лист очікування <span class="cnt" style="background:#5B4E8C">4</span></a>
+    <div class="grp">Власнику</div>
+    <a class="nv" href="#dash" data-i="chart">Дашборд</a>
+    <a class="nv" href="#analytics" data-i="phone">Дзвінки</a>
+    <div class="grp">Сайт</div>
+    <a class="nv" href="#content" data-i="edit">Контент і ціни</a>
+    <div class="me"><span class="ava" style="background:#2E8C7A">ЮС</span><div><b>Юлія С.</b><span>адміністратор</span></div></div>
+  </aside>
+
+  <main class="main">
+    <!-- CRM -->
+    <section class="view" id="v-crm">
+      <div class="topline"><div><h1>Заявки</h1><p>Сайт, чат, Telegram, Viber, Instagram і дзвінки — в одному списку</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-line btn-sm" id="sim">Симулювати заявку</button><button class="btn btn-red btn-sm" data-i="plus">Додати вручну</button></div></div>
+      <div class="kpi-row"><div class="kpi"><span>Нові сьогодні</span><b id="k-new">5</b><em class="up" id="k-req">+2 за годину</em></div><div class="kpi"><span>Записано сьогодні</span><b>9</b><em class="muted">з 14 заявок</em></div><div class="kpi"><span>Конверсія заявка → візит</span><b>57%</b><em class="up">+6 п.п. до жовтня</em></div></div>
+      <div class="seg" id="src-f" style="margin-bottom:14px"></div>
+      <p class="kb-hint">Перетягніть картку в потрібну колонку або змініть статус у списку на картці. Більшість статусів система ставить сама: онлайн-запис — «Записаний» після підтвердження, візит у програмі клініки — «Прийшов».</p>
+      <div class="kanban" id="kanban"></div>
+      </section>
+
+    <!-- SCHEDULE -->
+    <section class="view" id="v-schedule">
+      <div class="topline"><div><h1>Розклад</h1><p id="sch-date"></p></div><div class="legend"><span><i style="background:var(--green)"></i>Підтверджено</span><span><i style="background:var(--blue)"></i>Онлайн-заявка, підтвердіть</span><span><i style="background:var(--amber)"></i>Пацієнт ще не відповів на нагадування</span><span><i style="background:var(--red)"></i>Неявка</span></div></div>
+      <div class="panel" style="padding:0;overflow:hidden"><div class="scroll" style="max-height:calc(100vh - 200px);overflow-y:auto"><div class="sched" id="sched"></div></div></div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section class="view" id="v-wait">
+      <div class="topline"><div><h1>Лист очікування</h1><p>Коли звільняється час, система сама пропонує його пацієнтам у Viber — першим, хто підтвердить</p></div></div>
+      <div class="g2">
+        <div class="panel"><h3>Пацієнти в черзі</h3><div class="scroll"><table class="tbl" id="wait-t"></table></div></div>
+        <div class="panel"><h3>Автоматичні пропозиції</h3>
+          <div class="stack-v small" id="wait-log"></div></div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="view" id="v-dash">
+      <div class="topline"><div><h1>Листопад: 235 пацієнтів прийшли з 412 заявок</h1><p>Дашборд власника · дані за 1–30 листопада 2026</p></div><div class="tabs"><button>Тиждень</button><button class="on">Місяць</button><button>Квартал</button></div></div>
+      <div class="kpi-row" id="dash-kpi"></div>
+      <div class="g2">
+        <div class="panel"><h3>Заявки і візити по днях <span class="legend"><span><i style="background:var(--plum-3)"></i>Заявки</span><span><i style="background:var(--red)"></i>Прийшли на візит</span></span></h3><div class="fig" id="chart"></div></div>
+        <div class="panel"><h3>Завантаженість лікарів</h3><div id="load"></div></div>
+      </div>
+      <div class="g2e" style="margin-top:16px">
+        <div class="panel"><h3>Виручка за напрямами</h3><div id="rev-dir"></div></div>
+        <div class="panel"><h3>Неявки: 6,4% → 3,1% після нагадувань</h3><div id="noshow"></div><p class="small muted" style="margin-top:12px">Нагадування у Viber за добу і за 2 години з кнопкою «Підтверджую». Вільні вікна йдуть у лист очікування.</p></div>
+      </div>
+    </section>
+
+    <!-- CALLS -->
+    <section class="view" id="v-analytics">
+      <div class="topline"><div><h1>Дзвінки</h1><p>Колл-трекінг: з якої реклами дзвонять пацієнти · листопад 2026</p></div></div>
+      <div class="kpi-row" id="an-kpi"></div>
+      <div class="g2e">
+        <div class="panel"><h3>Дзвінки за джерелами</h3><div class="scroll"><table class="tbl" id="chan-t"></table></div></div>
+        <div class="panel"><h3>Останні дзвінки <span class="tag t-grey">окремий номер на кожне джерело</span></h3><div class="scroll"><table class="tbl" id="calls"></table></div></div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="view" id="v-content">
+      <div class="topline"><div><h1>Контент сайту</h1><p>Клініка сама змінює лікарів, ціни, акції і тексти — трьома мовами</p></div><button class="btn btn-red" id="publish">Зберегти й опублікувати</button></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div class="tabs" id="ct-tabs"><button class="on" data-ct="prices">Ціни</button><button data-ct="doctors">Лікарі</button><button data-ct="promo">Акції</button></div><div class="ltabs" id="lang-t"><button class="chip on" data-lg="uk">UA</button><button class="chip" data-lg="ru">RU</button><button class="chip" data-lg="en">EN</button></div></div>
+      <div class="panel" id="ct-body"></div>
+    </section>
+  </main>
+</div>
+<div class="notif" id="notif"><span class="ava">TG</span><div><b>Нова заявка · сайт</b><p id="notif-t"></p></div></div>
+
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener('td:ready', () => {
+  const {I, LOGO, DOCTORS, ava, doc, money, toast, rnd, fmtDay, today, hydrate} = TD;
+  document.getElementById('logo-slot').outerHTML = LOGO;
+  document.getElementById('sim').innerHTML = I('refresh') + 'Симулювати заявку';
+  const num = n => n.toLocaleString('uk-UA').replace(/ /g,' ');
+
+  /* routing */
+  const go = () => { const h=(location.hash||'#crm').slice(1); const v=document.getElementById('v-'+h)?h:'crm';
+    document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on', x.id==='v-'+v));
+    document.querySelectorAll('.side .nv').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+v));
+    document.getElementById('p-crm').classList.toggle('on', v!=='dash'); document.getElementById('p-dash').classList.toggle('on', v==='dash');
+    window.scrollTo(0,0); if (v==='dash') drawChart(); };
+  window.addEventListener('hashchange', go);
+
+  /* ---------- CRM ---------- */
+  const SRC = {site:['Сайт','t-red'], ai:['Чат на сайті','t-plum'], tg:['Telegram','t-blue'], viber:['Viber','t-plum'], ig:['Instagram','t-amber'], call:['Дзвінок','t-green']};
+  const COLS = [['new','Нова'],['work','В роботі'],['booked','Записаний'],['came','Прийшов'],['lost','Відмова']];
+  let LEADS = [
+    {n:'Катерина Бондар', s:'site', c:'new', t:'Онлайн-запис: професійна гігієна · 12.12, 11:00 · Даценко', tm:'10:48', u:'онлайн-запис', req:true, hold:27},
+    {n:'Ірина Павлюк', s:'ai', c:'new', t:'Запис через чат: болить зуб, реагує на холодне · 12.12, 11:00 · Скворцова', tm:'10:42', u:'utm: google / cpc / bil-zuba', req:true, hold:21},
+    {n:'Максим Дяченко', s:'site', c:'new', t:'Калькулятор: 2 імпланти MIS + цирконій, 51 800 грн, розстрочка 10 міс.', tm:'10:15', u:'utm: meta / implant-nov'},
+    {n:'Світлана Руденко', s:'tg', c:'new', t:'Чи можна в суботу на чистку з дитиною?', tm:'09:58', u:'Telegram-бот'},
+    {n:'Андрій Бойко', s:'call', c:'new', t:'Пропущений дзвінок, 0:00. Передзвонити', tm:'09:40', u:'номер Google Ads'},
+    {n:'Оксана Литвин', s:'ig', c:'new', t:'Скільки коштують вініри на 8 зубів?', tm:'09:12', u:'Instagram Direct'},
+    {n:'Віктор Гуменюк', s:'viber', c:'work', t:'Хоче перенести імплантацію на січень', tm:'вчора', u:'Viber'},
+    {n:'Дарина Шевчук', s:'site', c:'work', t:'Брекети для доньки 12 років, консультація', tm:'вчора', u:'utm: seo / ortodontiya'},
+    {n:'Олена Коваленко', s:'site', c:'booked', t:'Імплантація 36 · 11.12, 10:30 · Черниш', tm:'07.12', u:'онлайн-запис'},
+    {n:'Роман Ткачук', s:'ai', c:'booked', t:'Гігієна GBT · 09.12, 15:00 · Даценко', tm:'06.12', u:'чат на сайті'},
+    {n:'Тетяна Мельник', s:'call', c:'booked', t:'Консультація ортодонта · 10.12, 17:30', tm:'06.12', u:'номер SEO'},
+    {n:'Ігор Савчук', s:'site', c:'came', t:'Лікування пульпіту 46 · 4 200 грн оплачено', tm:'05.12', u:'utm: google / cpc'},
+    {n:'Наталія Кравець', s:'ig', c:'came', t:'Відбілювання Beyond · 4 600 грн', tm:'04.12', u:'Instagram'},
+    {n:'Петро Онищук', s:'tg', c:'lost', t:'Обрав клініку ближче до дому', tm:'03.12', u:'Telegram', reason:'Далеко'}
+  ];
+  const REASONS = ['Дорого','Далеко','Обрав іншу клініку','Передумав','Не відповідає','Інше'];
+  let fSrc = 'all';
+  const drawFilters = () => document.getElementById('src-f').innerHTML = [['all','Усі джерела']].concat(Object.entries(SRC).map(([k,v])=>[k,v[0]])).map(([k,l])=>`<button class="chip ${fSrc===k?'on':''}" data-src="${k}">${l}</button>`).join('');
+  const drawKanban = () => {
+    const L = LEADS.filter(l=>fSrc==='all'||l.s===fSrc);
+    document.getElementById('kanban').innerHTML = COLS.map(([k,t],ci)=>{ const items=L.filter(l=>l.c===k);
+      items.sort((a,b)=>(b.req&&b.c==='new'?1:0)-(a.req&&a.c==='new'?1:0));
+      return `<div class="col" data-col="${k}"><div class="col-h">${t}<span>${items.length}</span></div>${items.map(l=>{ const i=LEADS.indexOf(l); const rq = l.req && l.c==='new';
+        return `<div class="lc ${l.fresh?'new':''} ${rq?'req':''}" draggable="true" data-lead="${i}"><div class="t"><b>${l.n}</b><span class="tag src ${SRC[l.s][1]}">${SRC[l.s][0]}</span></div><p>${l.t}</p>${rq?`<div class="hold">${I('clock')}Час утримується ще ${l.hold||30} хв</div><div class="cf"><button class="btn btn-red btn-sm" data-ok="${i}">Підтвердити</button><button class="btn btn-line btn-sm" data-alt="${i}">Інший час</button></div>`:''}<div class="f"><span>${l.tm} · ${l.u}</span><select class="st" data-st="${i}" aria-label="Статус заявки">${COLS.map(([k2,t2])=>`<option value="${k2}" ${k2===l.c?'selected':''}>${t2}</option>`).join('')}</select></div>${l.c==='lost'?`<select class="rs" data-rs="${i}" aria-label="Причина відмови"><option value="">Причина відмови…</option>${REASONS.map(r=>`<option ${l.reason===r?'selected':''}>${r}</option>`).join('')}</select>`:''}</div>`; }).join('')}</div>`; }).join('');
+    const nNew = LEADS.filter(l=>l.c==='new').length; document.getElementById('cnt-new').textContent = nNew; document.getElementById('k-new').textContent = nNew;
+    const nReq = LEADS.filter(l=>l.c==='new'&&l.req).length; const kr=document.getElementById('k-req'); kr.textContent = nReq ? `${nReq} чекають підтвердження запису` : 'усі записи підтверджено'; kr.className = nReq ? 'down' : 'up';
+    LEADS.forEach(l=>delete l.fresh);
+  };
+  drawFilters(); drawKanban();
+  const colName = k => COLS.find(c=>c[0]===k)[1];
+  const move = (i, to) => { const l=LEADS[i]; if(!l || l.c===to) return; const wasReq = l.req && l.c==='new'; l.c = to;
+    let msg = `${l.n}: статус «${colName(to)}»`;
+    if (wasReq){ l.req=false; if (to==='booked'){ l.u='підтверджено · '+l.u; msg=`${l.n}: запис підтверджено, пацієнту надіслано повідомлення у Viber`; } }
+    if (to==='lost' && !l.reason) msg += ' — оберіть причину відмови';
+    drawKanban(); toast(msg); };
+  const kb = document.getElementById('kanban');
+  let dragI = null;
+  kb.addEventListener('dragstart', e => { const c=e.target.closest('.lc'); if(!c) return; dragI = +c.dataset.lead; e.dataTransfer.setData('application/x-td-lead', c.dataset.lead); e.dataTransfer.effectAllowed='move'; requestAnimationFrame(()=>c.classList.add('drag')); });
+  kb.addEventListener('dragend', e => { const c=e.target.closest('.lc'); if(c) c.classList.remove('drag'); kb.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over')); });
+  kb.addEventListener('dragover', e => { const col=e.target.closest('.col'); if(!col) return; e.preventDefault(); e.dataTransfer.dropEffect='move'; kb.querySelectorAll('.col.over').forEach(x=>{ if(x!==col) x.classList.remove('over'); }); col.classList.add('over'); });
+  kb.addEventListener('dragleave', e => { const col=e.target.closest('.col'); if(col && !col.contains(e.relatedTarget)) col.classList.remove('over'); });
+  kb.addEventListener('drop', e => { const col=e.target.closest('.col'); if(!col) return; e.preventDefault(); col.classList.remove('over'); const raw=e.dataTransfer.getData('application/x-td-lead'); const i = dragI!==null ? dragI : (raw!=='' ? +raw : null); dragI = null; if(i!==null && !isNaN(i)) move(i, col.dataset.col); });
+  kb.addEventListener('change', e => { const s=e.target.closest('[data-st]'); if(s) move(+s.dataset.st, s.value);
+    const r=e.target.closest('[data-rs]'); if(r){ LEADS[+r.dataset.rs].reason = r.value; if(r.value) toast('Причину відмови збережено'); } });
+  document.getElementById('v-crm').addEventListener('click', e => {
+    const s=e.target.closest('[data-src]'); if(s){ fSrc=s.dataset.src; drawFilters(); drawKanban(); }
+    const ok=e.target.closest('[data-ok]'); if(ok){ const l=LEADS[+ok.dataset.ok]; l.c='booked'; l.req=false; l.u='підтверджено · '+l.u; drawKanban(); toast(`${l.n}: запис підтверджено, пацієнту надіслано повідомлення у Viber`); }
+    const alt=e.target.closest('[data-alt]'); if(alt){ const l=LEADS[+alt.dataset.alt]; l.c='work'; l.req=false; l.t+=' · запропоновано інший час'; drawKanban(); toast(`${l.n}: надіслано 3 інші варіанти часу у Viber`); }
+  });
+  const SIM = [['Юрій Ковальчук','site','Онлайн-запис: консультація імплантолога, 10.12 о 12:00'],['Марія Лисенко','ai','Чат: «дитині 6 років, болить зуб» → Плаксієнко М.Г.'],['Олег Захарчук','viber','Viber: «є час на чистку цього тижня?»']];
+  let simI = 0;
+  document.getElementById('sim').onclick = () => { const s=SIM[simI++%SIM.length]; LEADS.unshift({n:s[0], s:s[1], c:'new', t:s[2], tm:'щойно', u:SRC[s[1]][0], fresh:true, req:s[0]==='Юрій Ковальчук', hold:30}); fSrc='all'; drawFilters(); drawKanban();
+    const nt=document.getElementById('notif'); document.getElementById('notif-t').textContent = s[0]+' — '+s[2]; nt.classList.add('show'); setTimeout(()=>nt.classList.remove('show'), 3500); };
+
+  /* calls */
+  const CALLS = [['10:51','Google Ads','(067) 490-38-61','3:12','Записаний'],['10:20','SEO / сайт','(067) 490-38-62','1:45','Консультація'],['09:40','Google Ads','(067) 490-38-61','0:00','Пропущений'],['09:05','Google Maps','(067) 490-38-63','2:30','Записаний'],['08:58','Meta Ads','(067) 490-38-64','0:48','Ціна'],['вчора','Instagram','(067) 490-38-65','4:05','Записаний']];
+  const callRow = (c,full) => `<tr><td class="nowrap">${c[0]}</td><td><b>${c[1]}</b>${full?`<div class="muted small">${c[2]}</div>`:''}</td><td class="num">${c[3]}</td><td>${c[4]==='Пропущений'?'<span class="tag t-red">Пропущений</span>':c[4]==='Записаний'?'<span class="tag t-green">Записаний</span>':`<span class="tag t-grey">${c[4]}</span>`}</td>${full?`<td><button class="rec-btn" aria-label="Прослухати запис" onclick="TD.toast('Відтворення запису розмови')">${I('play','fill')}</button></td>`:''}</tr>`;
+  if (document.getElementById('calls-mini')) document.getElementById('calls-mini').innerHTML = `<thead><tr><th>Час</th><th>Джерело</th><th class="num">Тривалість</th><th>Результат</th></tr></thead><tbody>${CALLS.slice(0,5).map(c=>callRow(c)).join('')}</tbody>`;
+  document.getElementById('calls').innerHTML = `<thead><tr><th>Час</th><th>Джерело і номер</th><th class="num">Тривалість</th><th>Результат</th><th>Запис</th></tr></thead><tbody>${CALLS.map(c=>callRow(c,1)).join('')}</tbody>`;
+
+  /* ---------- SCHEDULE ---------- */
+  const SD = [7,0,1,3,4,2]; // doctors shown
+  const t0 = today(); const sDay = t0.getDay()===0 ? TD.addDays(t0,1) : t0;
+  document.getElementById('sch-date').textContent = fmtDay(sDay) + ' · 6 лікарів у зміні';
+  const APS = [
+    [0,'09:00',2,'ok','Ірина Павлюк','Пульпіт 26'],[0,'10:30',2,'ok','Ігор Савчук','Канали 46, мікроскоп'],[0,'13:00',2,'free'],[0,'15:00',3,'new','Роман Ткачук','Карієс 15, 14'],[0,'18:00',2,'wait','Вікторія Г.','Консультація'],
+    [1,'09:30',4,'ok','Олена Коваленко','Імплантація 36'],[1,'12:00',2,'lunch','Обід',''],[1,'14:00',2,'ok','Максим Д.','Консультація + КТ'],[1,'16:00',3,'wait','Степан Ю.','Синус-ліфтинг'],
+    [2,'10:00',2,'ok','Дарина Ш.','Ортодонт, діагностика'],[2,'12:00',1,'no','Павло Р.','Корекція дуги'],[2,'14:30',2,'new','Тетяна Мельник','Консультація ортодонта'],[2,'17:00',2,'ok','Анна К.','Вініри, примірка'],
+    [3,'09:00',2,'ok','Олег З.','Карієс 36'],[3,'11:00',2,'wait','Галина П.','Пломба 21'],[3,'13:30',2,'free'],[3,'16:30',3,'ok','Іван М.','Реставрація 11, 12'],
+    [4,'09:00',3,'ok','Роман Т.','Гігієна GBT'],[4,'11:00',3,'new','Світлана Р.','Гігієна, дитина 9 років'],[4,'14:00',3,'ok','Людмила В.','AirFlow'],[4,'17:00',2,'wait','Юрій К.','Prophylaxis'],
+    [5,'10:00',2,'ok','Софійка, 6 р.','Адаптаційний візит'],[5,'11:30',2,'ok','Марко, 8 р.','Герметизація'],[5,'15:00',2,'wait','Ліза, 5 р.','Карієс, закис азоту']
+  ];
+  const rowOf = t => { const [h,m]=t.split(':').map(Number); return (h-9)*2 + (m?1:0) + 2; };
+  let sh = `<div class="hh" style="grid-column:1"></div>` + SD.map((di,c)=>`<div class="hh" style="grid-column:${c+2}">${ava(DOCTORS[di])}<div>${DOCTORS[di].s}<span>${DOCTORS[di].role.split(',')[0]}</span></div></div>`).join('');
+  for (let h=9; h<20; h+=0.5){ const t=`${String(Math.floor(h)).padStart(2,'0')}:${h%1?'30':'00'}`; const r=rowOf(t); if(h%1===0) sh += `<div class="tm" style="grid-column:1;grid-row:${r}">${t}</div>`; sh += `<div class="ln" style="grid-row:${r}"></div>`; }
+  sh += APS.map(a=> a[3]==='free'
+    ? `<div class="ap free" style="grid-column:${a[0]+2};grid-row:${rowOf(a[1])}/span ${a[2]}"><b>${a[1]} — звільнилось</b><button data-offer>Запропонувати (3) →</button></div>`
+    : `<div class="ap ${a[3]}" ${a[3]==='new'?'data-conf':''} style="grid-column:${a[0]+2};grid-row:${rowOf(a[1])}/span ${a[2]}" title="${a[5]}"><b>${a[1]} ${a[4]}</b>${a[5]}${a[3]==='new'?'<span class="cfm">Підтвердити →</span>':''}</div>`).join('');
+  document.getElementById('sched').innerHTML = sh;
+  document.getElementById('sched').addEventListener('click', e => { const o=e.target.closest('[data-offer]'); if(o){ o.parentElement.className='ap wait'; o.parentElement.innerHTML='<b>Пропозицію надіслано</b>3 пацієнтам у Viber, чекаємо підтвердження'; toast('Вікно запропоновано пацієнтам з листа очікування'); }
+    const c=e.target.closest('[data-conf]'); if(c){ c.className='ap ok'; c.removeAttribute('data-conf'); const f=c.querySelector('.cfm'); if(f) f.remove(); toast('Запис підтверджено, пацієнту надіслано повідомлення'); } });
+
+  /* ---------- WAITLIST ---------- */
+  const WL = [['Галина Петренко','Гігієна','Даценко','будні після 17:00','2 дні'],['Василь Кузьмич','Імплантація','Черниш','будь-який ранок','5 днів'],['Аліна Романюк','Ендодонтія','Скворцова','сб','1 день'],['Тарас Ільчук','Консультація ортодонта','Голуб','будні 12–15','3 дні']];
+  document.getElementById('wait-t').innerHTML = `<thead><tr><th>Пацієнт</th><th>Послуга і лікар</th><th>Зручний час</th><th>У черзі</th><th></th></tr></thead><tbody>${WL.map(w=>`<tr><td><b>${w[0]}</b></td><td>${w[1]}<div class="muted small">${w[2]}</div></td><td>${w[3]}</td><td class="nowrap">${w[4]}</td><td><button class="btn btn-line btn-sm" onclick="TD.toast('Пропозицію надіслано у Viber')">Запропонувати</button></td></tr>`).join('')}</tbody>`;
+  document.getElementById('wait-log').innerHTML = [
+    ['check','t-green','Сьогодні 08:12','Скасовано 13:00 у Скворцової → запропоновано 3 пацієнтам → Аліна Р. підтвердила за 6 хв'],
+    ['clock','t-amber','Сьогодні 09:30','Звільнилось 13:30 у Гнатовського → чекаємо відповіді від 2 пацієнтів'],
+    ['check','t-green','Вчора 18:40','Перенесено гігієну 11:00 → Галина П. записана'],
+  ].map(x=>`<div class="rec" style="display:flex;gap:12px"><span class="tag ${x[1]}" style="height:max-content">${I(x[0])}</span><div><b>${x[2]}</b><p class="muted">${x[3]}</p></div></div>`).join('') + '<div class="insight" style="margin-top:0;background:var(--green-t)"><span data-i="sparkle" style="color:var(--green)"></span><div>За листопад лист очікування заповнив <b>38 вікон</b>, які інакше залишилися б порожніми.</div></div>';
+
+  /* ---------- DASHBOARD ---------- */
+  const leads=412, booked=268, came=235, rev=1275000;
+  const kpi = (l,v,e,cls='up') => `<div class="kpi"><span>${l}</span><b>${v}</b><em class="${cls}">${e}</em></div>`;
+  document.getElementById('dash-kpi').innerHTML = kpi('Заявки',num(leads),'+14% до жовтня') + kpi('Прийшли',num(came),`${Math.round(came/booked*100)}% записів`) + kpi('Неявки','3,1%','−3,3 п.п.') + kpi('Виручка',money(rev),'+9% до жовтня');
+  const R = rnd(2611); const DAYS = Array.from({length:30},(_,i)=>{ const wd=(i+0)%7; const sun = wd===6; const l = sun?3:Math.round(10+R()*9+(i>18?3:0)); return {l, v: sun?0:Math.round(l*(.5+R()*.18))}; });
+  function drawChart(){
+    const s=document.getElementById('chart'); const W=s.clientWidth, H=s.clientHeight; if(!W) return;
+    const m={l:30,r:10,t:12,b:26}, iw=W-m.l-m.r, ih=H-m.t-m.b, max=25;
+    const x=i=>m.l+iw*i/(DAYS.length-1), y=v=>m.t+ih*(1-v/max);
+    const area = (k,c,op) => `<path d="M${x(0)},${y(0)} ${DAYS.map((d,i)=>`L${x(i)},${y(d[k])}`).join(' ')} L${x(DAYS.length-1)},${y(0)}Z" fill="${c}" opacity="${op}"/><path d="${DAYS.map((d,i)=>`${i?'L':'M'}${x(i)},${y(d[k])}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    let g=''; [0,10,20].forEach(v=>{ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#ECE9F2"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`; });
+    const step = W<520?10:5; DAYS.forEach((d,i)=>{ if(i%step===0||i===29) g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===29?"end":i===0?"start":"middle"}">${i+1} лис.</text>`; });
+    s.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${area('l','#424056',.12)}${area('v','#E81902',.14)}</svg>`;
+  }
+  const ro = new ResizeObserver(drawChart); ro.observe(document.getElementById('chart'));
+  const LOAD = [['Скворцова',94],['Черниш',88],['Даценко',86],['Гнатовський',81],['Голуб',77],['Плаксієнко',72],['Даниленко',64],['Красьоха',58]];
+  document.getElementById('load').innerHTML = LOAD.map(l=>`<div class="hbar"><span>${l[0]}</span><i style="--w:${l[1]}%;--c:${l[1]>85?'var(--red)':'var(--plum-3)'}"></i><b>${l[1]}%</b></div>`).join('') + '<p class="small muted" style="margin-top:10px">Червоним — лікарі із завантаженням понад 85%: варто відкрити додаткові години.</p>';
+  const RD = [['Імплантація',412000],['Ортодонтія',248000],['Ортопедія',236000],['Терапія і ендо',214000],['Гігієна',96000],['Естетика',69000]];
+  const rdMax = RD[0][1];
+  document.getElementById('rev-dir').innerHTML = RD.map(r=>`<div class="hbar"><span>${r[0]}</span><i style="--w:${r[1]/rdMax*100}%;--c:var(--plum-3)"></i><b style="white-space:nowrap">${Math.round(r[1]/1000)} тис.</b></div>`).join('');
+  const NS = [['Липень',6.8],['Серпень',6.4],['Вересень',4.9],['Жовтень',3.6],['Листопад',3.1]];
+  document.getElementById('noshow').innerHTML = NS.map((n,i)=>`<div class="hbar"><span>${n[0]}${i===2?' <span class="tag t-green" style="font-size:11px">старт</span>':''}</span><i style="--w:${n[1]/7*100}%;--c:${i<2?'#C9C3D8':'var(--green)'}"></i><b>${String(n[1]).replace('.',',')}%</b></div>`).join('');
+
+  /* ---------- CALLS ---------- */
+  const CS = [['Google Ads',96,61,6],['Google Maps',41,29,3],['Meta Ads',31,14,2],['SEO / сайт',22,15,1],['Рекомендації',18,13,1],['Instagram',12,7,1]];
+  const cAll=CS.reduce((a,c)=>a+c[1],0), cBooked=CS.reduce((a,c)=>a+c[2],0), cMissed=CS.reduce((a,c)=>a+c[3],0);
+  document.getElementById('an-kpi').innerHTML = kpi('Дзвінки',num(cAll),'+9% до жовтня') + kpi('Записались після дзвінка',num(cBooked),`${Math.round(cBooked/cAll*100)}% дзвінків`) + kpi('Пропущені',num(cMissed),'усім передзвонили','muted') + kpi('Середня тривалість','2:18','хв','muted');
+  document.getElementById('chan-t').innerHTML = `<thead><tr><th>Джерело</th><th class="num">Дзвінки</th><th class="num">Записались</th><th class="num">Пропущені</th></tr></thead><tbody>${CS.map(c=>`<tr><td><b>${c[0]}</b></td><td class="num">${c[1]}</td><td class="num">${c[2]}</td><td class="num">${c[3]}</td></tr>`).join('')}<tr style="font-weight:700"><td>Разом</td><td class="num">${cAll}</td><td class="num">${cBooked}</td><td class="num">${cMissed}</td></tr></tbody>`;
+
+  /* ---------- CONTENT ---------- */
+  const PRI = [['Консультація','Консультация','Consultation',700],['Лікування карієсу, від','Лечение кариеса, от','Caries treatment, from',1500],['Коронка з діоксиду цирконію','Коронка из диоксида циркония','Zirconia crown',8400],['Імплантація MIS, від','Имплантация MIS, от','MIS implant, from',16900],['Керамічний вінір','Керамический винир','Ceramic veneer',10500],['Професійна гігієна','Профессиональная гигиена','Professional hygiene',2500]];
+  const PROMO = [['−15% на гігієну для сімʼї','до 31 грудня',true],['Безкоштовна КТ при імплантації','постійна',true],['Консультація ортодонта 0 грн для дітей','січень 2027',false]];
+  let ct='prices', lg=0;
+  const drawCt = () => {
+    const b=document.getElementById('ct-body');
+    if (ct==='prices') b.innerHTML = `<div class="scroll ed"><table class="tbl"><thead><tr><th>Назва (${['UA','RU','EN'][lg]})</th><th class="num">Ціна, грн</th><th>На сайті</th></tr></thead><tbody>${PRI.map((p,i)=>`<tr><td><input value="${p[lg]}" aria-label="Назва"></td><td class="num"><input value="${p[3]}" inputmode="numeric" aria-label="Ціна"></td><td><label class="ck"><input type="checkbox" checked>показувати</label></td></tr>`).join('')}</tbody></table></div><button class="btn btn-line btn-sm" style="margin-top:12px">${I('plus')}Додати позицію</button>`;
+    else if (ct==='doctors') b.innerHTML = `<div class="scroll"><table class="tbl"><thead><tr><th>Лікар</th><th>Посада</th><th class="num">Досвід</th><th>Онлайн-запис</th><th></th></tr></thead><tbody>${DOCTORS.map(d=>`<tr><td><div class="who">${ava(d)}<div><b>${d.n}</b></div></div></td><td>${d.role}</td><td class="num">${d.exp} р.</td><td><span class="tag t-green">увімкнено</span></td><td><button class="btn btn-line btn-sm">${I('edit')}Редагувати</button></td></tr>`).join('')}</tbody></table></div>`;
+    else b.innerHTML = PROMO.map(p=>`<div class="tg" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)"><div><b>${p[0]}</b><div class="muted small">${p[1]}</div></div><label class="ck"><input type="checkbox" ${p[2]?'checked':''}>активна</label></div>`).join('') + `<button class="btn btn-line btn-sm" style="margin-top:14px">${I('plus')}Нова акція</button>`;
+  };
+  document.getElementById('ct-tabs').onclick = e => { const t=e.target.closest('[data-ct]'); if(!t) return; ct=t.dataset.ct; document.querySelectorAll('#ct-tabs button').forEach(x=>x.classList.toggle('on',x===t)); drawCt(); };
+  document.getElementById('lang-t').onclick = e => { const t=e.target.closest('[data-lg]'); if(!t) return; lg=['uk','ru','en'].indexOf(t.dataset.lg); document.querySelectorAll('#lang-t .chip').forEach(x=>x.classList.toggle('on',x===t)); drawCt(); };
+  document.getElementById('publish').onclick = () => toast('Зміни опубліковано на сайті трьома мовами');
+  drawCt();
+
+  hydrate(); go();
+});
+</script>
+</body>
+</html>

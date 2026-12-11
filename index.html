@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopDent — стоматологія у Вінниці</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="proto"><div class="wrap"><b>Прототип TopDent</b><a class="on" href="index.html">Сайт</a><a href="service.html">SEO-сторінка послуги</a><a href="cabinet.html">Кабінет пацієнта</a><a href="clinic.html">CRM клініки</a><a href="clinic.html#dash">Дашборд власника</a></div></div>
+<div id="site-header"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="rating"><span class="stars" id="hero-stars"></span><b style="color:#fff">4,9</b> у Google</span>
+      <h1 data-t="h1">Стоматологія TopDent у Вінниці</h1>
+      <p class="sub" data-t="sub">Імплантація, ортодонтія, естетика і лікування уві сні. Оберіть лікаря і вільний час онлайн — адміністратор підтвердить запис у Viber або SMS.</p>
+      <div class="hero-btns"><button class="btn btn-red" data-book><span data-t="book">Записатися онлайн</span></button><a class="btn btn-ghost" href="#calc">Розрахувати вартість</a></div>
+      <div class="facts"><div>Імпланти MIS і Straumann</div><div>Мікроскоп в ендодонтії</div><div>Розстрочка 0%</div></div>
+    </div>
+
+    <div class="board" id="board">
+      <div class="board-h"><h3 data-t="board_t">Найближчий вільний час</h3><span class="live">онлайн</span></div>
+      <div class="days" id="days"></div>
+      <div class="doc-rows" id="doc-rows"></div>
+      <button class="board-f" data-book>Усі лікарі і дати →</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" data-t="services_t">Послуги</h2><a class="link" href="#prices">Усі ціни →</a></div>
+    <div class="svc-grid" id="svc-grid"></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="band calc-band" id="calc">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" data-t="calc_t">Калькулятор вартості</h2><p class="lead">Орієнтовна сума і щомісячний платіж. Точну вартість лікар підтвердить на консультації.</p></div></div>
+    <div class="calc">
+      <div class="calc-l">
+        <div class="tabs" id="calc-tabs"><button data-c="implant" class="on">Імплантація</button><button data-c="braces">Брекети</button><button data-c="veneers">Вініри</button></div>
+        <div id="calc-fields"></div>
+      </div>
+      <div class="calc-r" aria-live="polite">
+        <div style="color:#b8b3cc;font-size:15px">Орієнтовна вартість</div>
+        <div class="big" id="c-total">0 грн</div>
+        <div class="mo" id="c-month"></div>
+        <div class="brk" id="c-brk"></div>
+        <button class="btn btn-red" id="c-book">Записатися на консультацію</button>
+      </div>
+    </div>
+    <p class="demo-note">Ціни з прайсу TopDent; позначені * — орієнтовні для прототипу.</p>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="band" id="doctors">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" data-t="doctors_t">Лікарі</h2><button class="link" data-book>Усі 9 лікарів →</button></div>
+    <div class="doc-grid" id="doc-grid"></div>
+  </div>
+</section>
+
+<!-- REMINDERS -->
+<section class="band calc-band" id="journey">
+  <div class="wrap journey">
+    <div>
+      <h2 class="h2" data-t="journey_t">Після запису все просто</h2>
+      <ul class="plain">
+        <li><b>Адміністратор підтвердить запис</b> протягом 15 хвилин у робочий час — повідомлення прийде у Viber або SMS.</li>
+        <li><b>Нагадаємо про візит</b> за добу і за 2 години — з кнопкою «Підтверджую».</li>
+        <li><b>Анкету заповните вдома</b>, а не в черзі на рецепції.</li>
+        <li><b>Візити, план лікування і рахунки</b> — в особистому кабінеті, оплата онлайн.</li>
+        <li><b>Звільнився раніший час?</b> Запропонуємо його, якщо ви в листі очікування.</li>
+      </ul>
+      <a class="btn btn-line" href="cabinet.html">Подивитися кабінет пацієнта</a>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="ph-status"><span>9:41</span><span>5G</span></div>
+      <div class="ph-head"><span class="ava">TD</span><div><b>TopDent</b><span>офіційний акаунт</span></div></div>
+      <div class="ph-body">
+        <span class="ph-date">7 грудня</span>
+        <div class="bub">Олено, ваш запис підтверджено: <b>11 грудня о 10:30</b>, консультація імплантолога, лікар Андрій Черниш.<span class="tm">10:47</span></div>
+        <span class="ph-date">Вчора</span>
+        <div class="bub">Олено, нагадуємо: завтра, <b>11 грудня о 10:30</b> — консультація імплантолога, лікар Андрій Черниш.<span class="tm">10:30</span><div class="acts"><button class="ok" id="ph-ok">Підтверджую</button><button>Перенести</button></div></div>
+        <div class="bub me" id="ph-me" hidden>Підтверджую ✓<span class="tm">10:32</span></div>
+        <span class="ph-date">Сьогодні</span>
+        <div class="bub">Чекаємо вас через 2 години. Вул. С. Бандери, 9.<span class="tm">08:30</span></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="band" id="video">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" data-t="video_t">Клініка зсередини</h2></div>
+    <div class="vid-grid">
+      <a href="#" class="vid" data-vid><svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><rect width="400" height="240" fill="#D9D4E4"/><rect y="170" width="400" height="70" fill="#BDB6CE"/><rect x="250" y="40" width="110" height="130" rx="6" fill="#fff" opacity=".7"/><path d="M90 170c0-34 22-50 66-50h60c16 0 22 11 16 22l-11 28z" fill="#424056"/><path d="M155 120l-22-60c-3-8 3-14 11-14s14 6 16 14l12 60z" fill="#2A2738"/><rect x="140" y="170" width="12" height="44" fill="#2A2738"/></svg><span class="play" data-i="play" data-ic="fill"></span><div><h3>Тур клінікою</h3><span>2:40</span></div></a>
+      <a href="#" class="vid" data-vid><svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><rect width="400" height="240" fill="#3A3650"/><circle cx="200" cy="100" r="44" fill="#E9C7AE"/><path d="M156 91c0-30 20-48 44-48s44 18 44 48c-10-14-28-20-44-20s-34 6-44 20z" fill="#2A2738"/><path d="M110 240c0-50 40-80 90-80s90 30 90 80z" fill="#fff"/></svg><span class="play" data-i="play" data-ic="fill"></span><div><h3>Знайомство з лікарем</h3><span>1:15</span></div></a>
+      <a href="#" class="vid" data-vid><svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><rect width="400" height="240" fill="#E81902"/><path d="M0 170c80-30 160-30 240-10s120 10 160-10v90H0z" fill="#C21500"/><path d="M180 40h40l-4 26h-32z" fill="#fff"/><path d="M190 66h20l-3 90h-14z" fill="#F4D9D4"/></svg><span class="play" data-i="play" data-ic="fill"></span><div><h3>Як проходить імплантація</h3><span>3:05</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="band calc-band" id="reviews">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" data-t="reviews_t">Відгуки</h2><p class="lead"><span class="stars" id="sum-stars"></span> <b style="color:var(--ink)">4,9</b> · 186 відгуків у Google</p></div><button class="link" onclick="TD.toast('Відкриваємо форму відгуку Google')">Залишити відгук →</button></div>
+    <div class="rev-list" id="rev-list"></div>
+    <p class="demo-note">Рейтинг і відгуки — демонстраційні; на сайті будуть реальні відгуки з Google.</p>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="band" id="prices">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" data-t="prices_t">Ціни</h2><p class="lead">Оплата в клініці або онлайн: LiqPay, WayForPay, monobank.</p></div></div>
+    <div class="price-wrap">
+      <div class="pcats" id="pcats"></div>
+      <div class="scroll"><table class="ptable" id="ptable"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="band" id="blog" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" data-t="blog_t">Корисне від лікарів</h2><a class="link" href="service.html">Усі статті →</a></div>
+    <div class="blog-grid" id="blog-grid"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta"><div class="wrap"><div><h2>Консультація — 700 грн</h2><p>Огляд, діагностика і план лікування з вартістю.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-white" data-book data-svc="consult">Обрати час</button><a class="btn" style="border:1.5px solid rgba(255,255,255,.5);color:#fff" href="tel:0674903856">(067) 490-38-56</a></div></div></section>
+
+<!-- CONTACTS -->
+<section class="band" id="contacts">
+  <div class="wrap contacts">
+    <div class="c-card">
+      <h2 class="h2" data-t="contacts_t">Контакти</h2>
+      <div class="c-row"><span data-i="pin"></span><div><b>Адреса</b>м. Вінниця, вул. С. Бандери, 9</div></div>
+      <div class="c-row"><span data-i="phone"></span><div><b>Телефони</b><a href="tel:0674903856">(067) 490-38-56</a><br><a href="tel:0631537279">(063) 153-72-79</a></div></div>
+      <div class="c-row"><span data-i="clock"></span><div><b>Графік</b>Пн–Пт 9:00–20:30, Сб 9:00–18:00</div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-red" data-book>Записатися онлайн</button><a class="btn btn-line" href="https://maps.google.com/?q=Вінниця, вул. С. Бандери, 9" target="_blank" rel="noopener">Маршрут</a></div>
+    </div>
+    <div class="map"><iframe title="Карта" loading="lazy" src="https://maps.google.com/maps?q=%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F%2C%20%D0%B2%D1%83%D0%BB.%20%D0%A1.%20%D0%91%D0%B0%D0%BD%D0%B4%D0%B5%D1%80%D0%B8%2C%209&z=16&output=embed"></iframe></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener('td:ready', () => {
+  const {I, DOCTORS, SERVICES, ava, money, today, addDays, DW, slotsFor, nextLabel, openBooking, toast} = TD;
+  const stars = () => Array.from({length:5},()=>I('star','fill')).join('');
+  document.getElementById('hero-stars').innerHTML = stars();
+  document.getElementById('sum-stars').innerHTML = stars();
+  document.querySelector('.board-f').innerHTML = 'Усі лікарі і дати' + I('arrow');
+
+  /* hero booking board: only free slots, 3 doctors */
+  const BOARD_DOCS = [0,1,7]; // Черниш, Голуб, Скворцова
+  const POOL = [0,1,7,3,4,2,5,6];
+  let sel = 0;
+  const days = Array.from({length:6}, (_,i)=>addDays(today(), i));
+  const drawDays = () => document.getElementById('days').innerHTML = days.map((d,i)=>`<button class="day ${i===sel?'on':''} ${d.getDay()===0?'off':''}" data-d="${i}"><span>${DW[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('');
+  const drawRows = () => {
+    const d = days[sel];
+    const show = POOL.filter(di=>slotsFor(di,d).some(s=>s.free)).slice(0,3);
+    document.getElementById('doc-rows').innerHTML = show.map(di => {
+      const doc = DOCTORS[di]; const free = slotsFor(di, d).filter(s=>s.free).slice(0,4);
+      return `<div class="doc-row">${ava(doc)}<div><div class="nm">${doc.s}</div><div class="sp">${doc.role.split(',')[0]}</div>
+        <div class="slots">${free.length ? free.map(s=>`<button class="slot" data-slot="${doc.id}|${d.getTime()}|${s.t}">${s.t}</button>`).join('') : '<span class="small muted">Немає вільного часу цього дня</span>'}</div></div></div>`;
+    }).join('');
+  };
+  const freeToday = BOARD_DOCS.reduce((a,di)=>a+slotsFor(di,days[0]).filter(s=>s.free).length, 0);
+  if (days[0].getDay()===0 || freeToday < 6) sel = 1;
+  if (days[sel].getDay()===0) sel++;
+  drawDays(); drawRows();
+  document.getElementById('board').addEventListener('click', e => {
+    const d = e.target.closest('[data-d]'); if (d){ sel=+d.dataset.d; drawDays(); drawRows(); }
+    const s = e.target.closest('[data-slot]'); if (s){ const [doc,ts,t]=s.dataset.slot.split('|'); const D=DOCTORS.find(x=>x.id===doc); openBooking({doc, svc:D.sv[0], date:new Date(+ts), time:t}); }
+  });
+
+  /* services: 6 main */
+  const MAIN = ['implant','ortho','veneers','therapy','hygiene','kids'];
+  document.getElementById('svc-grid').innerHTML = MAIN.map(id=>SERVICES.find(s=>s.id===id)).map(s=>`
+    <a class="svc" href="${s.url||'#prices'}"><span class="ic">${I(s.ic)}</span><div><h3>${s.t}</h3><p>${s.d}</p></div><span class="pr">від ${money(s.from)}</span></a>`).join('');
+
+  /* doctors: 4 */
+  document.getElementById('doc-grid').innerHTML = [0,1,7,2].map(i=>{ const d=DOCTORS[i]; return `
+    <article class="doc">${ava(d,'xl')}<h3>${d.s}</h3><div class="role">${d.role} · ${d.exp} років</div>
+    <button class="next" data-book data-doc="${d.id}" data-svc="${d.sv[0]}">${I('clock')}${nextLabel(i)}</button></article>`; }).join('');
+
+  document.getElementById('ph-ok').onclick = () => { document.getElementById('ph-me').hidden=false; toast('Візит підтверджено'); };
+  document.querySelectorAll('[data-vid]').forEach(v=>v.onclick=e=>{e.preventDefault();toast('Тут відкриється відео-плеєр');});
+
+  /* calculator */
+  const CALC = {
+    implant:{ fields:[
+      {k:'n', t:'Кількість імплантів', type:'range', min:1, max:8, unit:''},
+      {k:'sys', t:'Система імплантів', type:'opt', o:[{v:'mis',b:'MIS, Ізраїль',s:'16 900 грн',p:16900},{v:'str',b:'Straumann, Швейцарія',s:'27 500 грн*',p:27500}]},
+      {k:'crown', t:'Коронка', type:'opt', o:[{v:'mk',b:'Металокераміка',s:'4 600 грн',p:4600},{v:'zr',b:'Цирконій',s:'8 400 грн',p:8400},{v:'cer',b:'Кераміка',s:'10 500 грн',p:10500}]}
+    ], calc:s => { const sys=CALC.implant.fields[1].o.find(o=>o.v===s.sys), cr=CALC.implant.fields[2].o.find(o=>o.v===s.crown); return [[`Імплант ${sys.b.split(',')[0]} × ${s.n}`, sys.p*s.n],[`Абатмент × ${s.n}*`, 4500*s.n],[`Коронка × ${s.n}`, cr.p*s.n]]; }, svc:'implant'},
+    braces:{ fields:[
+      {k:'jaw', t:'Щелепи', type:'opt', o:[{v:'1',b:'Одна',s:'верхня або нижня'},{v:'2',b:'Обидві',s:'найчастіше'}]},
+      {k:'sys', t:'Система', type:'opt', o:[{v:'met',b:'Металеві',s:'14 500 грн',p:14500},{v:'cer',b:'Керамічні',s:'18 000 грн',p:18000},{v:'saph',b:'Сапфірові',s:'24 000 грн',p:24000},{v:'al',b:'Елайнери',s:'від 30 000 грн',p:30000}]}
+    ], calc:s => { const j=+s.jaw, sys=CALC.braces.fields[1].o.find(o=>o.v===s.sys); return [[`${sys.b} × ${j} щел.`, sys.p*j], [`Ретейнер × ${j}`, 2700*j]]; }, svc:'ortho'},
+    veneers:{ fields:[
+      {k:'n', t:'Кількість вінірів', type:'range', min:1, max:20, unit:''},
+      {k:'sys', t:'Матеріал', type:'opt', o:[{v:'comp',b:'Композит*',s:'4 500 грн',p:4500},{v:'cer',b:'Кераміка',s:'10 500 грн',p:10500},{v:'np',b:'No-prep',s:'12 500 грн*',p:12500}]}
+    ], calc:s => { const sys=CALC.veneers.fields[1].o.find(o=>o.v===s.sys); return [[`Вінір ${sys.b.replace('*','').toLowerCase()} × ${s.n}`, sys.p*s.n]]; }, svc:'veneers'}
+  };
+  const st = {implant:{n:1,sys:'mis',crown:'zr'}, braces:{jaw:'2',sys:'cer'}, veneers:{n:8,sys:'cer'}};
+  let cur='implant', months=10;
+  const MONTHS = [0,4,6,10];
+  const setP = r => r.style.setProperty('--p', ((r.value-r.min)/(r.max-r.min)*100)+'%');
+  function drawCalc(){
+    const C=CALC[cur], s=st[cur];
+    document.getElementById('calc-fields').innerHTML = C.fields.map(f=>{
+      if (f.type==='range') return `<div class="field"><div class="lb"><label for="r-${f.k}">${f.t}</label><output id="o-${f.k}">${s[f.k]}</output></div><input type="range" id="r-${f.k}" data-f="${f.k}" min="${f.min}" max="${f.max}" value="${s[f.k]}"></div>`;
+      return `<div class="field"><div class="lb">${f.t}</div><div class="opts">${f.o.map(o=>`<button class="opt ${s[f.k]===o.v?'on':''}" data-f="${f.k}" data-v="${o.v}"><b>${o.b}</b><span>${o.s}</span></button>`).join('')}</div></div>`;
+    }).join('') + `<div class="field"><div class="lb">Оплата</div><div class="seg">${MONTHS.map(m=>`<button class="chip ${months===m?'on':''}" data-mo="${m}">${m?m+' міс., 0%':'Одразу'}</button>`).join('')}</div></div>`;
+    document.querySelectorAll('#calc-fields input[type=range]').forEach(setP);
+    drawSum();
+  }
+  function drawSum(){
+    const rows = CALC[cur].calc(st[cur]); const total = rows.reduce((a,r)=>a+r[1],0);
+    document.getElementById('c-total').textContent = money(total);
+    document.getElementById('c-month').textContent = months ? `або ${money(Math.ceil(total/months))} × ${months} міс.` : 'Оплата одразу';
+    document.getElementById('c-brk').innerHTML = rows.map(r=>`<div><span>${r[0]}</span><b>${money(r[1])}</b></div>`).join('');
+  }
+  document.getElementById('calc-tabs').onclick = e => { const b=e.target.closest('[data-c]'); if(!b) return; cur=b.dataset.c; document.querySelectorAll('#calc-tabs button').forEach(x=>x.classList.toggle('on',x===b)); drawCalc(); };
+  const cf = document.getElementById('calc-fields');
+  cf.addEventListener('click', e => { const o=e.target.closest('.opt'); if(o){ st[cur][o.dataset.f]=o.dataset.v; drawCalc(); } const m=e.target.closest('[data-mo]'); if(m){ months=+m.dataset.mo; drawCalc(); } });
+  cf.addEventListener('input', e => { const t=e.target; if (t.dataset.f){ st[cur][t.dataset.f]=+t.value; document.getElementById('o-'+t.dataset.f).textContent=t.value; setP(t); drawSum(); } });
+  document.getElementById('c-book').onclick = () => openBooking({svc:CALC[cur].svc});
+  drawCalc();
+
+  /* reviews (demo) */
+  const REV = [
+    {n:'Ірина К.', d:'2 тижні тому', t:'Лікувала канали у Ганни Сергіївни під мікроскопом. Пояснила кожен крок, нічого не боліло. Записалася онлайн о 23:00 — зручно.'},
+    {n:'Олександр М.', d:'місяць тому', t:'Ставив два імпланти MIS у Андрія Володимировича. Порахував вартість у калькуляторі — на консультації сума збіглася.'},
+    {n:'Наталія В.', d:'2 місяці тому', t:'Водимо сина до Марини Георгіївни. Дитина йде без сліз, а нагадування у Viber рятує мою памʼять.'}
+  ];
+  document.getElementById('rev-list').innerHTML = REV.map(r=>`<article class="rev"><span class="stars">${stars()}</span><p>${r.t}</p><div class="who"><b>${r.n}</b><span>${r.d} · Google</span></div></article>`).join('');
+
+  /* prices */
+  const PR = {
+    'Терапія':[['Консультація',700],['Розширена консультація з планом лікування',1500],['Анестезія',250,1],['Лікування карієсу',1500,1],['Лікування пульпіту, періодонтиту',2300,1]],
+    'Ортопедія':[['Коронка металокерамічна',4600,1],['Коронка з діоксиду цирконію',8400],['Коронка суцільнокерамічна',10500],['Керамічний вінір',10500],['Бюгельний протез',19500,1]],
+    'Хірургія':[['Видалення',1400,1],['Видалення ретинованого зуба',5600],['Імплантація',16900,1],['Синус-ліфтинг',19000,1],['Кісткова аугментація',31000,1]],
+    'Ортодонтія':[['Пластинки',5000,1],['Металева брекет-система, 1 щелепа',14500],['Керамічна брекет-система, 1 щелепа',18000],['Сапфірова брекет-система, 1 щелепа',24000],['Елайнери',30000,1]],
+    'Гігієна та естетика':[['Комплексна професійна гігієна',2500],['AirFlow, EMS',2000],['Відбілювання BEYOND',4600],['Офісне хімічне відбілювання',3600]],
+    'Лікування уві сні':[['Седація, за 2 години',7000,1]]
+  };
+  let pc = Object.keys(PR)[0];
+  const drawPrices = () => {
+    document.getElementById('pcats').innerHTML = Object.keys(PR).map(k=>`<button class="${k===pc?'on':''}" data-pc="${k}">${k}</button>`).join('');
+    document.getElementById('ptable').innerHTML = PR[pc].map(r=>`<tr><td>${r[0]}</td><td>${r[2]?'від ':''}${money(r[1])}</td></tr>`).join('');
+  };
+  document.getElementById('pcats').onclick = e => { const b=e.target.closest('[data-pc]'); if(b){ pc=b.dataset.pc; drawPrices(); } };
+  drawPrices();
+
+  /* blog */
+  const BL = [
+    {t:'Імплант чи міст: що обрати, якщо втрачено один зуб', m:'Андрій Черниш · 6 хв'},
+    {t:'Брекети чи елайнери: чесне порівняння від ортодонта', m:'Ліана Голуб · 8 хв'},
+    {t:'Що таке протокол GBT і чому чистка більше не болить', m:'Ольга Даценко · 4 хв'}
+  ];
+  document.getElementById('blog-grid').innerHTML = BL.map(b=>`<a class="post" href="service.html"><h3>${b.t}</h3><div class="pm">${b.m}</div></a>`).join('');
+});
+</script>
+</body>
+</html>

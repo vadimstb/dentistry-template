@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабінет пацієнта — TopDent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/shell.css">
+<style>
+.visit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.dbox{width:92px;border-radius:18px;background:var(--plum);color:#fff;text-align:center;padding:12px 6px}
+.dbox span{font-size:13px;color:#cfcbe0;display:block}
+.dbox b{font-size:36px;line-height:1.1;display:block;letter-spacing:-.03em}
+.visit h4{font-size:22px;letter-spacing:-.01em}
+.vmeta{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 16px;font-size:15px;color:var(--muted)}
+.vmeta div{display:flex;gap:6px;align-items:center}
+.vmeta .i{width:18px;height:18px}
+.acts-row{display:flex;gap:8px;flex-wrap:wrap}
+.due{display:flex;flex-direction:column;gap:12px;height:100%}
+.due .amt{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;margin-top:6px}
+.ps{position:relative;padding:0 10px 0 0}
+.ps .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--muted);border:2px solid var(--line);position:relative;z-index:1;font-weight:700;font-size:14px}
+.ps .dot .i{width:18px;height:18px;stroke-width:2.4}
+.ps::before{content:"";position:absolute;left:34px;right:0;top:16px;height:2px;background:var(--line)}
+.ps:last-child::before{display:none}
+.ps.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.ps.done::before{background:var(--green)}
+.ps.now .dot{background:#fff;border-color:var(--red);color:var(--red)}
+.ps h5{margin:12px 0 2px;font-size:15px;letter-spacing:-.01em;line-height:1.25}
+.ps p{font-size:13px;color:var(--muted)}
+.ps b{font-size:14px;font-variant-numeric:tabular-nums;display:block;margin-top:4px}
+.rec{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rec:last-child{border-bottom:0}
+.rec .ic{width:40px;height:40px;border-radius:12px;background:var(--red-t);color:var(--red);display:grid;place-items:center;flex:none}
+.rec b{display:block;font-size:15px}
+.rec p{font-size:14.5px;color:var(--muted)}
+.prog-bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog-bar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.cks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tg:last-child{border-bottom:0}
+.tg b{display:block;font-size:15px;font-weight:600}
+.tg span{font-size:13.5px;color:var(--muted)}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{opacity:0;width:100%;height:100%;margin:0;cursor:pointer;position:relative;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#d6d2e0;transition:.15s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+i{background:var(--green)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.pay-opts{display:grid;gap:10px}
+.pay-opts .opt{display:flex;align-items:center;gap:14px}
+.pay-logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:none}
+@media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr);gap:14px}.ps{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px}.ps::before{left:16px;top:34px;bottom:-14px;right:auto;width:2px;height:auto}.ps h5{margin-top:6px}.ps>div{grid-column:2}.cks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.visit{grid-template-columns:minmax(0,1fr)}.dbox{display:flex;gap:10px;align-items:baseline;width:auto;padding:10px 16px}.dbox b{font-size:26px}}
+</style>
+</head>
+<body data-nochat="1">
+<div class="proto"><div class="wrap"><b>Прототип TopDent</b><a href="index.html">Сайт</a><a href="service.html">SEO-сторінка послуги</a><a class="on" href="cabinet.html">Кабінет пацієнта</a><a href="clinic.html">CRM клініки</a><a href="clinic.html#dash">Дашборд власника</a></div></div>
+<div class="app">
+  <aside class="side" id="side">
+    <div id="logo-slot"></div>
+    <a class="nv on" href="#home" data-i="home">Огляд</a>
+    <a class="nv" href="#visits" data-i="cal">Візити</a>
+    <a class="nv" href="#plan" data-i="list">План лікування</a>
+    <a class="nv" href="#bills" data-i="wallet">Рахунки <span class="cnt">1</span></a>
+    <a class="nv" href="#anketa" data-i="file">Анкета здоровʼя</a>
+    <a class="nv" href="#settings" data-i="bell">Нагадування</a>
+    <a class="nv" href="index.html" data-i="out">На сайт</a>
+    <div class="me"><span class="ava" style="background:var(--red)">ОК</span><div><b>Олена Коваленко</b><span>картка TD-04812</span></div></div>
+  </aside>
+
+  <main class="main">
+    <!-- HOME -->
+    <section class="view on" id="v-home">
+      <div class="topline"><div><h1>Добрий день, Олено</h1><p>Лікування імплантом: етап 3 з 5</p></div><button class="btn btn-red" data-book>Записатися</button></div>
+      <div id="new-booking"></div>
+      <div class="g2">
+        <div class="panel">
+          <h3>Найближчий візит <span class="tag t-green">Підтверджено</span></h3>
+          <div class="visit">
+            <div class="dbox"><span>пʼятниця</span><b>11</b><span>грудня</span></div>
+            <div>
+              <h4>Імплантація зуба 36, MIS</h4>
+              <div class="vmeta"><div data-i="clock">10:30–11:30</div><div data-i="user">Андрій Черниш</div><div data-i="pin">каб. 3, вул. С. Бандери, 9</div></div>
+              <div class="acts-row"><button class="btn btn-line btn-sm" data-book data-doc="chernysh" data-svc="implant">Перенести</button><button class="btn btn-line btn-sm" id="cancel-v">Скасувати</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel due">
+          <h3>До сплати</h3>
+          <div class="amt">16 900 грн</div>
+          <p class="muted">Імплант MIS, етап 3 плану</p>
+          <div class="acts-row" style="margin-top:auto;align-items:center"><button class="btn btn-red" data-pay="2412-07|16900">Оплатити</button><button class="link" style="font-size:15px" data-pay="2412-07|16900|parts">або частинами</button></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px"><h3>План лікування <a href="#plan">Детально</a></h3><div class="plan" id="plan-mini"></div></div>
+      <div class="g2e" style="margin-top:16px">
+        <div class="panel"><h3>Рекомендація лікаря</h3>
+          <div class="rec"><span class="ic" data-i="clean"></span><div><b>Ольга Даценко, 19 листопада</b><p>Мʼяка щітка двічі на день, іригатор увечері. Наступна профгігієна — у травні, ми нагадаємо.</p></div></div>
+        </div>
+        <div class="panel"><h3>Потрібна ваша дія</h3>
+          <div class="rec"><span class="ic" style="background:var(--amber-t);color:var(--amber)" data-i="edit"></span><div><b>Згода на імплантацію</b><p>Підпишіть до 11 грудня — це 1 хвилина. <a href="#anketa" style="color:var(--red);font-weight:600">Підписати</a></p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITS -->
+    <section class="view" id="v-visits">
+      <div class="topline"><div><h1>Візити</h1><p>Майбутні та минулі прийоми, висновки і знімки</p></div><button class="btn btn-red" data-book>Новий запис</button></div>
+      <div class="panel"><div class="scroll"><table class="tbl"><thead><tr><th>Дата</th><th>Послуга</th><th>Лікар</th><th>Статус</th><th class="num">Сума</th><th>Документи</th></tr></thead><tbody id="visits-t"></tbody></table></div></div>
+    </section>
+
+    <!-- PLAN -->
+    <section class="view" id="v-plan">
+      <div class="topline"><div><h1>План лікування</h1><p>Відновлення зуба 36 на імпланті · складено 12 листопада, лікар Андрій Черниш</p></div><button class="btn btn-line" data-i="download" onclick="TD.toast('PDF плану лікування завантажено')">PDF</button></div>
+      <div class="panel" style="margin-bottom:16px"><div class="plan" id="plan-big"></div></div>
+      <div class="panel"><div class="scroll"><table class="tbl"><thead><tr><th>Етап</th><th>Коли</th><th>Статус</th><th class="num">Вартість</th></tr></thead><tbody id="plan-t"></tbody></table></div></div>
+    </section>
+
+    <!-- BILLS -->
+    <section class="view" id="v-bills">
+      <div class="topline"><div><h1>Рахунки</h1><p>Оплата онлайн через LiqPay, WayForPay або monobank</p></div></div>
+      <div class="kpi-row"><div class="kpi"><span>Сума плану</span><b>34 200 грн</b></div><div class="kpi"><span>Сплачено</span><b class="up">4 400 грн</b></div><div class="kpi"><span>До сплати зараз</span><b class="down">16 900 грн</b></div></div>
+      <div class="panel"><div class="scroll"><table class="tbl"><thead><tr><th>Рахунок</th><th>Дата</th><th>За що</th><th>Статус</th><th class="num">Сума</th><th></th></tr></thead><tbody id="bills-t"></tbody></table></div></div>
+    </section>
+
+    <!-- ANKETA -->
+    <section class="view" id="v-anketa">
+      <div class="topline"><div><h1>Анкета здоровʼя</h1><p>Заповніть удома — лікар побачить її до візиту. Займає близько 3 хвилин.</p></div></div>
+      <form class="stack-v" id="anketa-f">
+        <div class="panel"><h3>Особисті дані</h3><div class="form">
+          <label class="inp">Прізвище, імʼя, по батькові<input id="a-name" value="Коваленко Олена Ігорівна"></label>
+          <label class="inp">Дата народження<input id="a-dob" type="date" value="1988-04-14"></label>
+          <label class="inp">Телефон<input id="a-phone" type="tel" value="+380 67 555 01 23"></label>
+          <label class="inp">Email<input id="a-mail" type="email" value="olena.k@example.com"></label>
+        </div></div>
+        <div class="panel"><h3>Чи є у вас…</h3><div class="cks">
+
+        </div></div>
+        <div class="panel"><h3>Ліки та алергії</h3><div class="form">
+          <label class="inp full">Які ліки приймаєте постійно?<textarea id="a-meds" rows="2">L-тироксин 50 мкг</textarea></label>
+          <label class="inp">Алергія на ліки або анестетики<input id="a-allergy" value="Немає"></label>
+          <label class="inp">Як переносили анестезію раніше?<select id="a-anest"><option>Добре</option><option>Було запаморочення</option><option>Не робили</option></select></label>
+        </div></div>
+        <div class="panel"><h3>Згода та підпис</h3>
+          <label class="ck" style="margin-bottom:10px"><input type="checkbox" id="a-c1" checked>Підтверджую достовірність даних анкети</label>
+          <label class="ck" style="margin-bottom:10px"><input type="checkbox" id="a-c2" checked>Згода на обробку персональних даних (Закон України «Про захист персональних даних»)</label>
+          <label class="ck" style="margin-bottom:16px"><input type="checkbox" id="a-c3">Інформована згода на імплантацію зуба 36</label>
+          <p class="small muted" style="margin-bottom:14px;max-width:62ch">Інформовану згоду на лікування можна підписати онлайн через Дія.Підпис — він має таку ж силу, як підпис від руки. Або підпишете на папері в клініці перед візитом.</p>
+          <div class="acts-row"><button class="btn btn-red" type="submit">Зберегти анкету</button><button class="btn btn-line" type="button" id="diia">Підписати через Дія.Підпис</button></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="v-settings">
+      <div class="topline"><div><h1>Нагадування</h1><p>Як і коли нам з вами звʼязуватися</p></div></div>
+      <div class="g2e">
+        <div class="panel"><h3>Канали</h3>
+          <div class="tg"><div><b>Viber</b><span>Нагадування з кнопкою «Підтверджую»</span></div><label class="sw"><input type="checkbox" checked aria-label="Viber"><i></i></label></div>
+          <div class="tg"><div><b>SMS</b><span>Якщо Viber недоступний</span></div><label class="sw"><input type="checkbox" checked aria-label="SMS"><i></i></label></div>
+          <div class="tg"><div><b>Telegram</b><span>Бот @topdent_ua</span></div><label class="sw"><input type="checkbox" aria-label="Telegram"><i></i></label></div>
+          <div class="tg"><div><b>Email</b><span>Рахунки і висновки лікаря</span></div><label class="sw"><input type="checkbox" checked aria-label="Email"><i></i></label></div>
+        </div>
+        <div class="panel"><h3>Коли нагадувати</h3>
+          <div class="tg"><div><b>За добу до візиту</b><span>о тій самій годині</span></div><label class="sw"><input type="checkbox" checked aria-label="За добу"><i></i></label></div>
+          <div class="tg"><div><b>За 2 години до візиту</b><span>з адресою і маршрутом</span></div><label class="sw"><input type="checkbox" checked aria-label="За 2 години"><i></i></label></div>
+          <div class="tg"><div><b>Профгігієна кожні 6 місяців</b><span>наступна — травень 2027</span></div><label class="sw"><input type="checkbox" checked aria-label="Профгігієна"><i></i></label></div>
+          <div class="tg"><div><b>Лист очікування</b><span>пропонувати раніший час, якщо звільниться</span></div><label class="sw"><input type="checkbox" checked aria-label="Лист очікування"><i></i></label></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="pay"><div class="dialog" style="width:min(480px,100%)">
+  <div class="dlg-h"><div><h3>Оплата рахунку</h3><p class="muted small" id="pay-sub" style="margin-top:4px"></p></div><button class="x" aria-label="Закрити" data-pclose>×</button></div>
+  <div class="dlg-b"><div class="due" style="gap:6px;margin-bottom:18px"><span class="muted small">До сплати</span><div class="amt" id="pay-amt"></div><span class="small" id="pay-parts" style="color:var(--green);font-weight:600"></span></div>
+    <div class="pay-opts" id="pay-opts"></div>
+    <p class="small muted" style="margin-top:14px;display:flex;gap:8px;align-items:center"><span data-i="lock"></span>Дані картки вводяться на сторінці платіжного сервісу — клініка їх не бачить.</p></div>
+  <div class="dlg-f"><span class="sum">Чек надійде на email</span><button class="btn btn-red" id="pay-go">Перейти до оплати</button></div>
+</div></div>
+
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener('td:ready', () => {
+  const {I, LOGO, ava, doc, money, toast, fmtDay, svc, hydrate} = TD;
+  document.getElementById('logo-slot').outerHTML = LOGO;
+  /* replace ${..} placeholders written in static HTML */
+  document.querySelector('#v-home .topline .btn').innerHTML = I('plus') + 'Записатися';
+  document.querySelector('#v-home .tag.t-green').innerHTML = I('check') + 'Підтверджено';
+  document.querySelectorAll('[data-pay]')[0].innerHTML = I('card') + 'Оплатити';
+  document.querySelector('[data-pclose]').innerHTML = I('x');
+
+  /* routing */
+  const go = () => { const h=(location.hash||'#home').slice(1); const v=document.getElementById('v-'+h)?h:'home';
+    document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on', x.id==='v-'+v));
+    document.querySelectorAll('.side .nv').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+v)); window.scrollTo(0,0); };
+  window.addEventListener('hashchange', go);
+
+  /* new booking from the site */
+  try { const nb = JSON.parse(localStorage.getItem('td_booking')||'null');
+    if (nb){ const d = nb.doc && nb.doc!=='any' ? doc(nb.doc) : null;
+      document.getElementById('new-booking').innerHTML = `<div class="panel" style="margin-bottom:16px;border-color:var(--amber);display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="ok-ic" style="width:48px;height:48px;background:var(--amber-t);color:var(--amber)">${I('clock')}</span><div style="flex:1 1 220px"><b>Заявка на запис: ${svc(nb.svc).t}</b><div class="muted small">${fmtDay(new Date(nb.date))}, ${nb.time} · ${d?d.s:'будь-який лікар'} · підтвердження прийде у ${nb.remind||'Viber'}</div></div><span class="tag t-amber">Очікує підтвердження</span></div>`; } } catch(_){}
+
+  /* plan */
+  const PLAN = [
+    {t:'Консультація і КТ', w:'12 листопада', s:'done', p:1900},
+    {t:'Професійна гігієна', w:'19 листопада', s:'done', p:2500},
+    {t:'Імплантація, MIS', w:'11 грудня', s:'now', p:16900},
+    {t:'Приживлення', w:'січень–березень', s:'', p:0},
+    {t:'Абатмент і коронка', w:'квітень 2027', s:'', p:12900}
+  ];
+  const planHTML = PLAN.map((p,i)=>`<div class="ps ${p.s}"><span class="dot">${p.s==='done'?I('check'):i+1}</span><div><h5>${p.t}</h5><p>${p.w}</p><b>${p.p?money(p.p):'контроль безкоштовно'}</b></div></div>`).join('');
+  document.getElementById('plan-mini').innerHTML = planHTML;
+  document.getElementById('plan-big').innerHTML = planHTML;
+  const stTag = s => s==='done'?'<span class="tag t-green">Виконано</span>':s==='now'?'<span class="tag t-red">Наступний</span>':'<span class="tag t-grey">Заплановано</span>';
+  document.getElementById('plan-t').innerHTML = PLAN.map(p=>`<tr><td><b>${p.t}</b></td><td>${p.w}</td><td>${stTag(p.s)}</td><td class="num">${p.p?money(p.p):'—'}</td></tr>`).join('') + `<tr><td><b>Разом</b></td><td></td><td></td><td class="num"><b>${money(PLAN.reduce((a,p)=>a+p.p,0))}</b></td></tr>`;
+
+  /* visits */
+  const V = [
+    ['11.12.2026','Імплантація зуба 36','chernysh','<span class="tag t-blue">Майбутній</span>',16900,''],
+    ['19.11.2026','Професійна гігієна GBT','datsenko','<span class="tag t-green">Завершено</span>',2500,'Рекомендації'],
+    ['12.11.2026','Консультація імплантолога + КТ','chernysh','<span class="tag t-green">Завершено</span>',1900,'Висновок PDF · КТ'],
+    ['03.06.2026','Лікування карієсу 25','skvortsova','<span class="tag t-green">Завершено</span>',1800,'Знімок'],
+    ['14.05.2026','Професійна гігієна','datsenko','<span class="tag t-green">Завершено</span>',2500,'']
+  ];
+  document.getElementById('visits-t').innerHTML = V.map(v=>{ const d=doc(v[2]); return `<tr><td class="nowrap">${v[0]}</td><td><b>${v[1]}</b></td><td><div class="who">${ava(d)}<div><b>${d.s}</b><span>${d.role}</span></div></div></td><td>${v[3]}</td><td class="num">${money(v[4])}</td><td>${v[5]?`<button style="color:var(--red);font-weight:600;font-size:14px" onclick="TD.toast('Документ відкрито')">${v[5]}</button>`:'<span class="muted">—</span>'}</td></tr>`; }).join('');
+
+  /* bills */
+  const BILLS = [
+    ['2412-07','07.12.2026','Імплант MIS, етап 3','wait',16900],
+    ['2411-19','19.11.2026','Професійна гігієна','paid:monobank',2500],
+    ['2411-12','12.11.2026','Консультація + КТ','paid:LiqPay',1900]
+  ];
+  const drawBills = () => document.getElementById('bills-t').innerHTML = BILLS.map(b=>`<tr><td class="nowrap"><b>№${b[0]}</b></td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]==='wait'?'<span class="tag t-amber">Очікує оплати</span>':`<span class="tag t-green">Оплачено · ${b[3].split(':')[1]}</span>`}</td><td class="num">${money(b[4])}</td><td>${b[3]==='wait'?`<button class="btn btn-red btn-sm" data-pay="${b[0]}|${b[4]}">Оплатити</button>`:`<button class="btn btn-line btn-sm" onclick="TD.toast('Чек завантажено')">Чек</button>`}</td></tr>`).join('');
+  drawBills();
+
+  /* payment modal */
+  const PAY = [['monobank','#000','mono','Apple Pay, Google Pay, картка'],['LiqPay','#7AB72B','Liq','ПриватБанк, будь-яка картка'],['WayForPay','#2c3e9e','W4P','Картка, Google Pay']];
+  let payP = 'monobank', cur = null;
+  const pm = document.getElementById('pay');
+  const drawPay = () => document.getElementById('pay-opts').innerHTML = PAY.map(p=>`<button class="opt ${payP===p[0]?'on':''}" data-pp="${p[0]}"><span class="pay-logo" style="background:${p[1]}">${p[2]}</span><span><b>${p[0]}</b><span>${p[3]}</span></span></button>`).join('');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-pay]');
+    if (b){ const [no,amt,parts] = b.dataset.pay.split('|'); cur = no; document.getElementById('pay-sub').textContent = 'Рахунок №'+no; document.getElementById('pay-amt').textContent = money(+amt); document.getElementById('pay-parts').textContent = parts ? `Частинами: ${money(Math.ceil(amt/10))} × 10 міс., без переплати` : ''; drawPay(); pm.classList.add('open'); }
+    const pp = e.target.closest('[data-pp]'); if (pp){ payP = pp.dataset.pp; drawPay(); }
+    if (e.target===pm || e.target.closest('[data-pclose]')) pm.classList.remove('open');
+  });
+  document.getElementById('pay-go').onclick = () => { pm.classList.remove('open'); const b=BILLS.find(x=>x[0]===cur); if(b) b[3]='paid:'+payP; drawBills(); toast(`Оплату через ${payP} отримано — статус оновлено в CRM`); };
+  document.getElementById('cancel-v').onclick = () => { if (confirm('Скасувати візит 11 грудня? Час запропонуємо пацієнтам з листа очікування.')) toast('Візит скасовано, час передано в лист очікування'); };
+
+  /* anketa checks */
+  const CK = ['Серцево-судинні захворювання','Цукровий діабет','Захворювання щитоподібної залози','Підвищений тиск','Порушення згортання крові','Бронхіальна астма','Гепатит, ВІЛ','Вагітність або годування груддю','Остеопороз','Епілепсія'];
+  document.querySelector('#v-anketa .cks').innerHTML = CK.map((c,i)=>`<label class="ck"><input type="checkbox" id="ck${i}" ${i===2?'checked':''}>${c}</label>`).join('');
+
+  /* signing via Diia */
+  document.getElementById('diia').onclick = () => toast('Відкриваємо Дія.Підпис — підтвердіть підпис у застосунку Дія');
+  document.getElementById('anketa-f').addEventListener('submit', e => { e.preventDefault(); toast('Анкету збережено — лікар побачить її до візиту'); });
+
+  document.querySelectorAll('.sw input').forEach(s=>s.addEventListener('change',()=>toast('Налаштування збережено')));
+  hydrate(); go();
+});
+</script>
+</body>
+</html>
